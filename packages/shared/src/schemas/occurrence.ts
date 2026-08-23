@@ -1,10 +1,26 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-export const OccurrenceStateSchema = z.enum(['pending', 'completed', 'skipped']);
+export const OccurrenceStateSchema = z.enum([
+  "pending",
+  "completed",
+  "skipped",
+]);
+
+const DATE_REGEX = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
 
 export const DateRangeQuerySchema = z.object({
-  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be formatted YYYY-MM-DD'),
-  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be formatted YYYY-MM-DD'),
+  startDate: z
+    .string()
+    .regex(
+      DATE_REGEX,
+      "Date must be formatted YYYY-MM-DD with valid month and day",
+    ),
+  endDate: z
+    .string()
+    .regex(
+      DATE_REGEX,
+      "Date must be formatted YYYY-MM-DD with valid month and day",
+    ),
   habitId: z.string().uuid().optional(),
 });
 

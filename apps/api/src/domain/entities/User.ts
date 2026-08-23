@@ -1,4 +1,4 @@
-import { DomainError, Result, ok, err } from '../common/Result';
+import { DomainError, Result, ok, err } from "../common/Result";
 
 export interface UserProps {
   id: string;
@@ -12,8 +12,13 @@ export class User {
   private constructor(private readonly props: UserProps) {}
 
   public static create(props: UserProps): Result<User> {
-    if (!props.email || !props.email.includes('@')) {
-      return err(new DomainError('Invalid email format', 'INVALID_EMAIL'));
+    if (!props.email || !props.email.includes("@")) {
+      return err(new DomainError("Invalid email format", "INVALID_EMAIL"));
+    }
+    if (!props.passwordHash || props.passwordHash.trim().length === 0) {
+      return err(
+        new DomainError("Password hash cannot be empty", "EMPTY_PASSWORD_HASH"),
+      );
     }
     return ok(new User(props));
   }
