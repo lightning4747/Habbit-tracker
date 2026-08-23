@@ -30,8 +30,9 @@ export class HealthController {
       };
     } catch {
       throw new ServiceUnavailableException({
-        status: "error",
-        database: "disconnected",
+        code: "SERVICE_UNAVAILABLE",
+        message: "Database connection check failed",
+        details: [{ message: "Database is disconnected" }],
       });
     }
   }

@@ -28,6 +28,7 @@ export const pinoLoggerConfig: Params = {
           id: req.id,
           method: req.method,
           url: req.url,
+          headers: req.headers,
         };
       },
       res(res) {
